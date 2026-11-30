@@ -35,17 +35,17 @@ params:
 
 menu:
   main:
-    - identifier: 'research'
-      name: '科研'
-      url: '/#research'
-      weight: 5
-    - identifier: 'projects'
-      name: '项目'
-      url: '/#projects'
-      weight: 10
     - identifier: 'internships'
       name: '实习'
       url: '/#internships'
+      weight: 5
+    - identifier: 'research'
+      name: '科研'
+      url: '/#research'
+      weight: 10
+    - identifier: 'projects'
+      name: '项目'
+      url: '/#projects'
       weight: 15
     - identifier: 'posts'
       name: '文章'

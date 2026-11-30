@@ -290,7 +290,7 @@ button:focus-visible {
 }
 
 .portfolio-project-section,
-.portfolio-internship-section {
+.portfolio-research-section {
     padding-top: clamp(24px, 4vw, 38px);
     border-top: 1px solid var(--border);
 }

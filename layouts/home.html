@@ -8,9 +8,9 @@
     <h1>{{ site.Title }}</h1>
     <p class="portfolio-lede">我是华南师范大学软件工程硕士生，做推荐算法研究，也开发 AI Agent 应用。</p>
     <div class="portfolio-actions">
-      <a class="portfolio-button" href="#research" aria-label="查看科研">科研</a>
+      <a class="portfolio-button" href="#internships" aria-label="查看实习经历">实习</a>
+      <a class="portfolio-button portfolio-button-secondary" href="#research" aria-label="查看科研">科研</a>
       <a class="portfolio-button portfolio-button-secondary" href="#projects" aria-label="查看项目">项目</a>
-      <a class="portfolio-button portfolio-button-secondary" href="#internships" aria-label="查看实习经历">实习</a>
     </div>
   </div>
   <aside class="portfolio-now" aria-label="当前方向">
@@ -28,7 +28,33 @@
   </aside>
 </header>
 
-<section class="portfolio-section" id="research" aria-labelledby="research-heading">
+<section class="portfolio-section" id="internships" aria-labelledby="internships-heading">
+  <div class="portfolio-section-header">
+    <h2 id="internships-heading">实习</h2>
+  </div>
+  <ol class="portfolio-timeline">
+    {{ range $portfolio.internships }}
+    <li>
+      <p class="portfolio-internship-period">
+        <time datetime="{{ .start }}">{{ replace .start "-" "." }}</time>
+        {{ with .end }}
+        <span>至</span>
+        <time datetime="{{ . }}">{{ replace . "-" "." }}</time>
+        {{ else }}
+        <span>至今</span>
+        {{ end }}
+      </p>
+      <article class="portfolio-internship" data-reveal>
+        <h3>{{ .organization }}</h3>
+        <p class="portfolio-internship-role">{{ .role }}</p>
+        <p>{{ .description }}</p>
+      </article>
+    </li>
+    {{ end }}
+  </ol>
+</section>
+
+<section class="portfolio-section portfolio-research-section" id="research" aria-labelledby="research-heading">
   <div class="portfolio-section-header">
     <h2 id="research-heading">科研</h2>
   </div>
@@ -71,32 +97,6 @@
     </article>
     {{ end }}
   </div>
-</section>
-
-<section class="portfolio-section portfolio-internship-section" id="internships" aria-labelledby="internships-heading">
-  <div class="portfolio-section-header">
-    <h2 id="internships-heading">实习</h2>
-  </div>
-  <ol class="portfolio-timeline">
-    {{ range $portfolio.internships }}
-    <li>
-      <p class="portfolio-internship-period">
-        <time datetime="{{ .start }}">{{ replace .start "-" "." }}</time>
-        {{ with .end }}
-        <span>至</span>
-        <time datetime="{{ . }}">{{ replace . "-" "." }}</time>
-        {{ else }}
-        <span>至今</span>
-        {{ end }}
-      </p>
-      <article class="portfolio-internship" data-reveal>
-        <h3>{{ .organization }}</h3>
-        <p class="portfolio-internship-role">{{ .role }}</p>
-        <p>{{ .description }}</p>
-      </article>
-    </li>
-    {{ end }}
-  </ol>
 </section>
 
 {{ $posts := where site.RegularPages "Section" "posts" }}
