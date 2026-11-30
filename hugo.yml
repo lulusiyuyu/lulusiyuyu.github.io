@@ -1,5 +1,7 @@
 baseURL: 'https://lulusiyuyu.github.io/'
-title: '刘时宇 (Liu Shiyu)'
+title: 'Liu Shiyu'
+languageCode: 'zh-CN'
+defaultContentLanguage: 'zh-cn'
 theme: 'PaperMod'
 
 pagination:
@@ -12,13 +14,11 @@ buildFuture: false
 buildExpired: false
 hasCJKLanguage: true
 
-author: '刘时宇'
-
 params:
   env: production
-  title: '刘时宇 (Liu Shiyu)'
-  description: 'Researcher & Developer in Recommendation Systems and Backend.'
-  author: '刘时宇'
+  description: 'Liu Shiyu 的技术博客，记录推荐系统研究、AI Agent 项目和工程实践。'
+  author: 'Liu Shiyu'
+  mainSections: ['posts']
   defaultTheme: auto
   ShowShareButtons: true
   ShowReadingTime: true
@@ -29,33 +29,24 @@ params:
   math: true
   mermaid: true
 
-  profileMode:
-    enabled: true
-    title: 'Hi, I am 刘时宇 (Liu Shiyu) 👋'
-    subtitle: '推荐系统 | 后端开发 | 模型部署'
-    imageUrl: 'https://github.com/lulusiyuyu.png'
-    imageWidth: 150
-    imageHeight: 150
-    buttons:
-      - name: '博客文章 (Posts)'
-        url: '/posts'
-      - name: 'GitHub'
-        url: 'https://github.com/lulusiyuyu'
-
 menu:
   main:
-    - identifier: 'posts'
-      name: '全部博文 (Posts)'
-      url: '/posts/'
+    - identifier: 'projects'
+      name: '项目'
+      url: '/#projects'
       weight: 10
-    - identifier: 'categories'
-      name: '分类 (Categories)'
-      url: '/categories/'
+    - identifier: 'posts'
+      name: '文章'
+      pageRef: '/posts'
       weight: 20
-    - identifier: 'tags'
-      name: '标签 (Tags)'
-      url: '/tags/'
+    - identifier: 'about'
+      name: '关于'
+      pageRef: '/about'
       weight: 30
+    - identifier: 'github'
+      name: 'GitHub'
+      url: 'https://github.com/lulusiyuyu'
+      weight: 40
 
 markup:
   goldmark:
@@ -64,12 +55,12 @@ markup:
         enable: true
         delimiters:
           block:
-          - - \[
-            - \]
-          - - $$
-            - $$
+            - - \[
+              - \]
+            - - $$
+              - $$
           inline:
-          - - \(
-            - \)
-          - - $
-            - $
+            - - \(
+              - \)
+            - - $
+              - $

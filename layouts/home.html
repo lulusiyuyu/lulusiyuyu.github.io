@@ -1,0 +1,86 @@
+{{ define "main" }}
+{{ $portfolio := site.Data.projects }}
+{{ $featured := $portfolio.featured }}
+
+<header class="portfolio-intro">
+  <div class="portfolio-intro-content">
+    <p class="portfolio-kicker">推荐系统 · AI Agent</p>
+    <h1>{{ site.Title }}</h1>
+    <p class="portfolio-lede">我是华南师范大学软件工程硕士生，做推荐算法研究，也开发 AI Agent 应用。</p>
+    <div class="portfolio-actions">
+      <a class="portfolio-button" href="#projects">查看项目</a>
+      <a class="portfolio-button portfolio-button-secondary" href="{{ "posts/" | relURL }}">阅读技术文章</a>
+    </div>
+  </div>
+  <aside class="portfolio-now" aria-label="当前方向">
+    <p class="portfolio-now-label">最近在做</p>
+    <dl>
+      <div>
+        <dt>生成式召回</dt>
+        <dd>小红书推荐策略实习，参与新内容冷启动的召回通道建设与上线。</dd>
+      </div>
+      <div>
+        <dt>Agent 工程</dt>
+        <dd>关注多 Agent 工作流和工具调用，把检索、追问与评估接入实际应用。</dd>
+      </div>
+    </dl>
+  </aside>
+</header>
+
+<section class="portfolio-section" id="projects" aria-labelledby="projects-heading">
+  <div class="portfolio-section-header">
+    <h2 id="projects-heading">项目与研究</h2>
+  </div>
+  <article class="portfolio-featured">
+    <div class="portfolio-featured-text">
+      <p class="portfolio-kicker">{{ $featured.area }}</p>
+      <h3>{{ $featured.name }}</h3>
+      <p>{{ $featured.description }}</p>
+      <a class="portfolio-link" href="{{ $featured.url }}">{{ $featured.link }}</a>
+    </div>
+    <a class="portfolio-figure" href="{{ $featured.url }}#architecture">
+      <img src="{{ $featured.image | relURL }}" alt="{{ $featured.imageAlt }}" width="2400" height="1807" loading="lazy" decoding="async">
+    </a>
+  </article>
+  <div class="portfolio-projects">
+    {{ range $portfolio.projects }}
+    <article class="portfolio-project">
+      <p class="portfolio-kicker">{{ .area }}</p>
+      <h3>{{ .name }}</h3>
+      <p>{{ .description }}</p>
+      <a class="portfolio-link" href="{{ .url }}">{{ .link }}</a>
+    </article>
+    {{ end }}
+  </div>
+</section>
+
+{{ $posts := where site.RegularPages "Section" "posts" }}
+{{ with $posts }}
+<section class="portfolio-section portfolio-writing" aria-labelledby="writing-heading">
+  <div class="portfolio-section-header">
+    <h2 id="writing-heading">技术文章</h2>
+    <a class="portfolio-link" href="{{ "posts/" | relURL }}">全部文章</a>
+  </div>
+  <ul class="portfolio-posts">
+    {{ range first 3 .ByDate.Reverse }}
+    <li>
+      <a href="{{ .RelPermalink }}">
+        <span class="portfolio-post-title">{{ .Title }}</span>
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
+      </a>
+    </li>
+    {{ end }}
+  </ul>
+</section>
+{{ end }}
+
+<section class="portfolio-contact" aria-labelledby="contact-heading">
+  <h2 id="contact-heading">聊聊技术</h2>
+  <p>欢迎交流推荐算法、Agent 工程与开源项目。</p>
+  <ul>
+    <li><a href="mailto:shiyuliu.dev@qq.com">发邮件</a></li>
+    <li><a href="https://github.com/lulusiyuyu">GitHub</a></li>
+    <li><a href="{{ "about/" | relURL }}">更多关于我</a></li>
+  </ul>
+</section>
+{{ end }}

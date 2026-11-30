@@ -1,186 +1,390 @@
-/* --- Apple Style Variables --- */
 :root {
-    --theme: #f5f5f7;
-    --entry: #ffffff;
-    --primary: #1d1d1f;
-    --secondary: #86868b;
-    --tertiary: #a1a1a6;
-    --content: #1d1d1f;
-    --hljs-bg: #f5f5f7;
-    --code-bg: #f5f5f7;
-    --border: #d2d2d7;
-    --link-color: #0066cc;
-    --apple-font: "SF Pro Text", "SF Pro Display", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+    --theme: #f6f8f6;
+    --entry: #fff;
+    --primary: #182820;
+    --secondary: #4d6257;
+    --tertiary: #dfebe4;
+    --content: #263b30;
+    --code-bg: #e9f0eb;
+    --border: #dce6df;
+    --site-accent: #08694f;
+    --site-tint: #e8f3ed;
+    --site-hero: #102c24;
+    --site-hero-muted: #c3dcd1;
+    --nav-width: 1100px;
 }
 
-/* --- Dark Theme Overrides --- */
-[data-theme="dark"] {
-    --theme: #1d1d1f;
-    --entry: #2c2c2e;
-    --primary: #f5f5f7;
-    --secondary: #86868b;
-    --tertiary: #6e6e73;
-    --content: #f5f5f7;
-    --hljs-bg: #1d1d1f;
-    --code-bg: #1d1d1f;
-    --border: #424245;
-    --link-color: #2997ff;
+:root[data-theme="dark"] {
+    --theme: #101b17;
+    --entry: #172720;
+    --primary: #edf6f0;
+    --secondary: #afc6b9;
+    --tertiary: #2a4336;
+    --content: #d5e5dc;
+    --code-bg: #243a30;
+    --border: #31493d;
+    --site-accent: #9addbd;
+    --site-tint: #223b30;
+    --site-hero: #132e25;
+    --site-hero-muted: #cadfd6;
 }
 
-/* --- Base Typography & Body --- */
 body {
-    font-family: var(--apple-font);
-    font-weight: 400;
-    letter-spacing: -0.015em;
-    line-height: 1.6;
-    background-color: var(--theme);
-    color: var(--primary);
-    transition: background-color 0.5s ease, color 0.5s ease;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.65;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-    font-weight: 600;
-    letter-spacing: -0.022em;
-    /* Apple's slightly tight tracking for headings */
+.list {
+    background: var(--theme);
 }
 
-/* --- Header / Navbar Glassmorphism --- */
 .header {
-    background: rgba(245, 245, 247, 0.7) !important;
-    backdrop-filter: blur(20px) saturate(180%);
-    -webkit-backdrop-filter: blur(20px) saturate(180%);
-    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-    transition: background 0.5s ease, border-bottom 0.5s ease;
+    border-bottom: 1px solid var(--border);
 }
 
-[data-theme="dark"] .header {
-    background: rgba(29, 29, 31, 0.7) !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+.nav .logo a {
+    font-size: 1.12rem;
+    letter-spacing: -.045em;
 }
 
-/* --- Cards (Post Entries) Style --- */
-.post-entry {
-    background: var(--entry);
-    border-radius: 20px;
-    padding: 28px;
-    margin-bottom: 24px;
-    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
-    border: 1px solid transparent;
-    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+#menu a {
+    font-size: .93rem;
 }
 
-.post-entry:hover {
-    transform: scale(1.02);
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
-}
-
-[data-theme="dark"] .post-entry {
-    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
-}
-
-[data-theme="dark"] .post-entry:hover {
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
-}
-
-/* --- Images & Avatars --- */
-img {
-    border-radius: 14px;
-}
-
-.profile_inner img {
-    border-radius: 50%;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
-    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-[data-theme="dark"] .profile_inner img {
-    box-shadow: 0 12px 32px rgba(255, 255, 255, 0.05);
-}
-
-.profile_inner img:hover {
-    transform: scale(1.05);
-}
-
-/* --- Buttons (Apple Pill Style) --- */
-.profile_inner .buttons .button,
-.button {
-    border-radius: 980px !important;
-    /* Perfect circle pill */
-    padding: 12px 28px !important;
-    font-weight: 500;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    background: var(--entry);
-    color: var(--primary);
-    border: 1px solid var(--border);
-}
-
-.profile_inner .buttons .button:hover,
-.button:hover {
-    background: var(--primary);
-    color: var(--theme);
-    border-color: var(--primary);
-    transform: scale(1.03);
-}
-
-/* --- Links --- */
-a {
-    transition: color 0.2s ease, opacity 0.2s ease;
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--site-accent);
+    outline-offset: 4px;
 }
 
 .post-content a {
-    color: var(--link-color);
-    text-decoration: none;
+    text-decoration-color: var(--site-accent);
+    text-underline-offset: .18em;
 }
 
-.post-content a:hover {
-    text-decoration: underline;
-    opacity: 0.8;
+.post-content img {
+    border-radius: 12px;
 }
 
-/* --- Apple-style Scroll Animation Classes --- */
-.fade-up {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
-    will-change: opacity, transform;
+.list .main:has(.portfolio-intro) {
+    --main-width: 1100px;
+    padding-top: clamp(22px, 4vw, 48px);
 }
 
-.fade-up.visible {
-    opacity: 1;
-    transform: translateY(0);
+.portfolio-intro {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, .75fr);
+    align-items: center;
+    gap: clamp(32px, 6vw, 84px);
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(32px, 6vw, 74px);
+    border: 1px solid #304e41;
+    border-radius: 28px;
+    background:
+        radial-gradient(ellipse at 90% 0, #28664d 0, transparent 55%),
+        var(--site-hero);
+    color: #f5faf7;
 }
 
-/* --- No Overscroll Bounce (Rubber-banding) --- */
-html,
-body {
-    overscroll-behavior-y: none;
+.portfolio-intro::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background-image:
+        linear-gradient(#c2f9d60d 1px, transparent 1px),
+        linear-gradient(90deg, #c2f9d60d 1px, transparent 1px);
+    background-size: 34px 34px;
+    mask-image: linear-gradient(90deg, transparent 12%, #000);
+    content: "";
 }
 
-/* --- Dark Mode Header Text Fix --- */
-[data-theme="dark"] .header,
-[data-theme="dark"] .header * {
-    color: #f5f5f7 !important;
+.portfolio-kicker {
+    margin: 0 0 12px;
+    color: var(--site-accent);
+    font-size: .88rem;
+    font-weight: 650;
 }
 
-[data-theme="dark"] .header svg {
-    fill: #f5f5f7 !important;
+.portfolio-intro .portfolio-kicker,
+.portfolio-now-label {
+    color: #b9ecd3;
 }
 
-/* --- Home About Section (Apple Scroll Animation) --- */
-.home-about-section {
-    max-width: var(--main-width);
-    margin: 40px auto;
-    padding: 20px;
+.portfolio-intro h1 {
+    color: #f5faf7;
+    font-size: clamp(2.95rem, 7.2vw, 6rem);
+    line-height: 1.06;
+    letter-spacing: -.075em;
+    text-wrap: balance;
+}
+
+.portfolio-lede {
+    max-width: 26em;
+    margin-top: 22px;
+    color: var(--site-hero-muted);
+    font-size: clamp(1rem, 1.6vw, 1.18rem);
+}
+
+.portfolio-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 29px;
+}
+
+.portfolio-button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 17px;
+    border: 1px solid #c1f0d7;
+    border-radius: 8px;
+    background: #c1f0d7;
+    color: #102c24;
+    font-size: .94rem;
+    font-weight: 680;
+}
+
+.portfolio-button:hover {
+    background: #d8f7e7;
+}
+
+.portfolio-button-secondary {
+    border-color: #ffffff52;
+    background: transparent;
+    color: #f5faf7;
+}
+
+.portfolio-button-secondary:hover {
+    background: #ffffff18;
+}
+
+.portfolio-intro a:focus-visible {
+    outline-color: #d8f7e7;
+}
+
+.portfolio-now {
+    padding: 22px 24px;
+    border: 1px solid #ffffff33;
+    border-radius: 16px;
+    background: #0d2b2299;
+}
+
+.portfolio-now-label {
+    margin-bottom: 14px;
+    font-size: .9rem;
+    font-weight: 650;
+}
+
+.portfolio-now dl {
+    margin: 0;
+}
+
+.portfolio-now dl > div + div {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #ffffff29;
+}
+
+.portfolio-now dt {
+    font-size: 1.02rem;
+    font-weight: 650;
+}
+
+.portfolio-now dd {
+    margin: 4px 0 0;
+    color: var(--site-hero-muted);
+    font-size: .94rem;
+}
+
+.portfolio-section {
+    margin-top: clamp(40px, 6vw, 72px);
+    scroll-margin-top: 20px;
+}
+
+.portfolio-section-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.portfolio-section h2,
+.portfolio-contact h2 {
+    font-size: clamp(1.65rem, 3vw, 2.2rem);
+    letter-spacing: -.045em;
+    line-height: 1.25;
+}
+
+.portfolio-featured,
+.portfolio-project {
+    border: 1px solid var(--border);
+    border-radius: 18px;
     background: var(--entry);
-    border-radius: 20px;
-    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
 }
 
-[data-theme="dark"] .home-about-section {
-    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+.portfolio-featured {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    align-items: center;
+    padding: clamp(20px, 3vw, 34px);
+    gap: clamp(20px, 4vw, 48px);
+}
+
+.portfolio-featured h3 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.1;
+    letter-spacing: -.055em;
+}
+
+.portfolio-featured-text > p:not(.portfolio-kicker),
+.portfolio-project > p:not(.portfolio-kicker) {
+    margin: 12px 0 17px;
+    color: var(--secondary);
+    font-size: 1rem;
+}
+
+.portfolio-figure {
+    display: grid;
+    place-items: center;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--site-tint);
+}
+
+.portfolio-figure img {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+}
+
+.portfolio-projects {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+}
+
+.portfolio-project {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: clamp(18px, 2.5vw, 27px);
+}
+
+.portfolio-project h3 {
+    font-size: 1.45rem;
+    line-height: 1.15;
+    letter-spacing: -.04em;
+}
+
+.portfolio-project .portfolio-link {
+    margin-top: auto;
+}
+
+.portfolio-link,
+.portfolio-contact a {
+    color: var(--site-accent);
+    font-weight: 650;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: .23em;
+}
+
+.portfolio-link:hover,
+.portfolio-contact a:hover {
+    text-decoration-thickness: 2px;
+}
+
+.portfolio-posts {
+    list-style: none;
+    border-top: 1px solid var(--border);
+}
+
+.portfolio-posts a {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px 20px;
+    padding: 16px 2px;
+    border-bottom: 1px solid var(--border);
+}
+
+.portfolio-post-title {
+    font-weight: 650;
+}
+
+.portfolio-posts a:hover .portfolio-post-title {
+    color: var(--site-accent);
+}
+
+.portfolio-posts time {
+    color: var(--secondary);
+    font-size: .88rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.portfolio-contact {
+    margin: clamp(34px, 5vw, 60px) 0 13px;
+    padding: clamp(23px, 4vw, 38px);
+    border-radius: 18px;
+    background: var(--site-tint);
+}
+
+.portfolio-contact p {
+    margin-top: 8px;
+    color: var(--secondary);
+}
+
+.portfolio-contact ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    margin-top: 16px;
+    list-style: none;
+}
+
+@media (max-width: 760px) {
+    .portfolio-intro,
+    .portfolio-featured,
+    .portfolio-projects {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .portfolio-intro {
+        gap: 26px;
+        border-radius: 20px;
+    }
+
+    .portfolio-projects {
+        gap: 10px;
+        margin-top: 10px;
+    }
+}
+
+@media (max-width: 460px) {
+    .list .main:has(.portfolio-intro) {
+        padding-inline: 15px;
+    }
+
+    .portfolio-intro {
+        padding: 23px;
+    }
+
+    .portfolio-now {
+        padding: 16px;
+    }
+
+    .portfolio-posts a {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+    }
 }
