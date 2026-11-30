@@ -61,32 +61,36 @@ const canvas = document.querySelector('.portfolio-wave');
 const context = canvas?.getContext('2d');
 
 if (context) {
-    const duration = 3000;
-
+    const pointer = { x: .5, y: .5, strength: 0 };
+    const target = { ...pointer };
+    const intro = canvas.parentElement;
     let width = 0;
     let height = 0;
     let visible = false;
-    let elapsed = 0;
+    let phase = 0;
     let previous = null;
     let frame = 0;
 
-    function draw(time) {
-        const movement = Math.sin(time / duration * Math.PI);
+    function draw(wavePhase, strength = pointer.strength) {
         const sampleCount = 90;
         const lineCount = 9;
 
         context.clearRect(0, 0, width, height);
         context.lineWidth = 1;
         for (let line = 0; line < lineCount; line++) {
-            const offset = (line - (lineCount - 1) / 2) * height * .06;
+            const offset = (line - (lineCount - 1) / 2) * .048;
             context.strokeStyle = `rgba(45, 63, 161, ${.23 + line * .031})`;
             context.beginPath();
             for (let step = 0; step <= sampleCount; step++) {
                 const position = step / sampleCount;
                 const x = 1 + position * (width - 2);
                 const envelope = Math.sin(position * Math.PI);
-                const phase = position * Math.PI * 3 + line * .18 + movement * .95;
-                const y = height * .5 + offset + Math.sin(phase) * envelope * height * .25;
+                const distance = (position - pointer.x) / .22;
+                const response = strength * Math.exp(-distance * distance);
+                const pull = (pointer.y - .5) * .075 * response;
+                const angle = position * Math.PI * 3 + line * .18 - wavePhase + response * .8;
+                const wave = Math.sin(angle) * (.22 + response * .035);
+                const y = (.5 + offset + (wave + pull) * envelope) * height;
                 if (step === 0) context.moveTo(x, y);
                 else context.lineTo(x, y);
             }
@@ -95,23 +99,43 @@ if (context) {
     }
 
     function animate(timestamp) {
-        elapsed = Math.min(duration, elapsed + (previous === null ? 0 : timestamp - previous));
+        const delta = previous === null ? 0 : Math.min((timestamp - previous) / 1000, .05);
         previous = timestamp;
-        draw(elapsed);
-        frame = elapsed < duration ? requestAnimationFrame(animate) : 0;
+        phase = (phase + delta * .9) % (2 * Math.PI);
+        const easing = 1 - Math.exp(-delta * 10);
+        pointer.x += (target.x - pointer.x) * easing;
+        pointer.y += (target.y - pointer.y) * easing;
+        pointer.strength += (target.strength - pointer.strength) * easing;
+        draw(phase);
+        frame = requestAnimationFrame(animate);
     }
 
     function updatePlayback() {
-        const shouldAnimate = visible && !document.hidden && !reducedMotion.matches && elapsed < duration;
+        const shouldAnimate = visible && !document.hidden && !reducedMotion.matches;
         if (shouldAnimate && !frame) {
             previous = null;
             frame = requestAnimationFrame(animate);
         } else if (!shouldAnimate && frame) {
             cancelAnimationFrame(frame);
             frame = 0;
+            target.strength = 0;
         }
-        if (reducedMotion.matches) draw(0);
+        if (reducedMotion.matches) draw(0, 0);
     }
+
+    intro.addEventListener('pointermove', event => {
+        if (event.pointerType === 'touch' || reducedMotion.matches) return;
+        const bounds = canvas.getBoundingClientRect();
+        const x = (event.clientX - bounds.left) / bounds.width;
+        const y = (event.clientY - bounds.top) / bounds.height;
+        target.x = Math.max(0, Math.min(1, x));
+        target.y = Math.max(0, Math.min(1, y));
+        const distance = Math.hypot((x - target.x) * bounds.width, (y - target.y) * bounds.height);
+        target.strength = Math.max(0, 1 - distance / 180);
+    }, { passive: true });
+    intro.addEventListener('pointerleave', () => {
+        target.strength = 0;
+    });
 
     new ResizeObserver(([entry]) => {
         ({ width, height } = entry.contentRect);
@@ -119,7 +143,8 @@ if (context) {
         canvas.width = Math.round(width * scale);
         canvas.height = Math.round(height * scale);
         context.setTransform(scale, 0, 0, scale, 0, 0);
-        draw(reducedMotion.matches ? 0 : elapsed);
+        if (reducedMotion.matches) draw(0, 0);
+        else draw(phase);
     }).observe(canvas);
 
     new IntersectionObserver(([entry]) => {
