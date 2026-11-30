@@ -1,15 +1,15 @@
 {{ define "main" }}
 {{ $portfolio := site.Data.projects }}
-{{ $featured := $portfolio.featured }}
 
 <header class="portfolio-intro">
+  <canvas class="portfolio-network" aria-hidden="true"></canvas>
   <div class="portfolio-intro-content">
     <p class="portfolio-kicker">推荐系统 · AI Agent</p>
     <h1>{{ site.Title }}</h1>
     <p class="portfolio-lede">我是华南师范大学软件工程硕士生，做推荐算法研究，也开发 AI Agent 应用。</p>
     <div class="portfolio-actions">
-      <a class="portfolio-button" href="#projects">查看项目</a>
-      <a class="portfolio-button portfolio-button-secondary" href="{{ "posts/" | relURL }}">阅读技术文章</a>
+      <a class="portfolio-button" href="#research">查看科研</a>
+      <a class="portfolio-button portfolio-button-secondary" href="#projects">查看项目</a>
     </div>
   </div>
   <aside class="portfolio-now" aria-label="当前方向">
@@ -27,27 +27,42 @@
   </aside>
 </header>
 
-<section class="portfolio-section" id="projects" aria-labelledby="projects-heading">
+<section class="portfolio-section" id="research" aria-labelledby="research-heading">
   <div class="portfolio-section-header">
-    <h2 id="projects-heading">项目与研究</h2>
+    <h2 id="research-heading">科研</h2>
   </div>
-  <article class="portfolio-featured">
-    <div class="portfolio-featured-text">
-      <p class="portfolio-kicker">{{ $featured.area }}</p>
-      <h3>{{ $featured.name }}</h3>
-      <p>{{ $featured.description }}</p>
-      <a class="portfolio-link" href="{{ $featured.url }}">{{ $featured.link }}</a>
-    </div>
-    <a class="portfolio-figure" href="{{ $featured.url }}#architecture">
-      <img src="{{ $featured.image | relURL }}" alt="{{ $featured.imageAlt }}" width="2400" height="1807" loading="lazy" decoding="async">
-    </a>
-  </article>
+  <div class="portfolio-research-list">
+    {{ range $portfolio.research }}
+    <article class="portfolio-featured">
+      <div class="portfolio-featured-text">
+        <p class="portfolio-kicker">{{ .area }}</p>
+        <h3>{{ .name }}</h3>
+        <p>{{ .description }}</p>
+        <a class="portfolio-link" href="{{ .url }}">{{ .link }}</a>
+      </div>
+      <a class="portfolio-figure" href="{{ .image | relURL }}" aria-label="查看 {{ .name }} 模型结构大图">
+        <img src="{{ .image | relURL }}" alt="{{ .imageAlt }}" width="{{ .imageWidth }}" height="{{ .imageHeight }}" loading="lazy" decoding="async">
+      </a>
+    </article>
+    {{ end }}
+  </div>
+</section>
+
+<section class="portfolio-section portfolio-project-section" id="projects" aria-labelledby="projects-heading">
+  <div class="portfolio-section-header">
+    <h2 id="projects-heading">项目</h2>
+  </div>
   <div class="portfolio-projects">
     {{ range $portfolio.projects }}
     <article class="portfolio-project">
       <p class="portfolio-kicker">{{ .area }}</p>
       <h3>{{ .name }}</h3>
       <p>{{ .description }}</p>
+      <ul class="portfolio-project-details" aria-label="技术栈">
+        {{ range .details }}
+        <li>{{ . }}</li>
+        {{ end }}
+      </ul>
       <a class="portfolio-link" href="{{ .url }}">{{ .link }}</a>
     </article>
     {{ end }}
@@ -83,4 +98,7 @@
     <li><a href="{{ "about/" | relURL }}">更多关于我</a></li>
   </ul>
 </section>
+{{ with resources.Get "js/home-motion.js" | minify | fingerprint }}
+<script type="module" src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+{{ end }}
 {{ end }}

@@ -19,10 +19,11 @@ params:
   description: 'Liu Shiyu 的技术博客，记录推荐系统研究、AI Agent 项目和工程实践。'
   author: 'Liu Shiyu'
   mainSections: ['posts']
-  defaultTheme: dark
+  defaultTheme: light
+  disableThemeToggle: true
   assets:
-    theme_color: '#0b0d12'
-    msapplication_TileColor: '#0b0d12'
+    theme_color: '#ffffff'
+    msapplication_TileColor: '#ffffff'
   ShowShareButtons: true
   ShowReadingTime: true
   displayFullLangName: true
@@ -34,6 +35,10 @@ params:
 
 menu:
   main:
+    - identifier: 'research'
+      name: '科研'
+      url: '/#research'
+      weight: 5
     - identifier: 'projects'
       name: '项目'
       url: '/#projects'

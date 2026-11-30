@@ -1,24 +1,32 @@
-featured:
-  name: GRAFT
-  area: 序列推荐研究
-  description: 用行为图和内容图指导模型训练。推理阶段使用预计算的内容特征，一次前向传播即可完成打分。
-  url: https://github.com/lulusiyuyu/GRAFT
-  link: 查看 GRAFT
-  image: images/graft-architecture.png
-  imageAlt: GRAFT 架构图，展示内容图监督、双流 Transformer 主干和行为图监督
-projects:
+research:
+  - name: GRAFT
+    area: 序列推荐研究
+    description: 用行为图和内容图指导模型训练。推理阶段使用预计算的内容特征，一次前向传播即可完成打分。
+    url: https://github.com/lulusiyuyu/GRAFT
+    link: 查看 GRAFT
+    image: images/graft-architecture.png
+    imageWidth: 2400
+    imageHeight: 1807
+    imageAlt: GRAFT 架构图，展示内容图监督、双流 Transformer 主干和行为图监督
   - name: ATHWE
-    area: 期刊论文
-    description: 用时间自适应专家路由与层次小波融合，建模多模态序列推荐中的时间间隔和特征互补。以第一作者发表于 ACM TOIS。
+    area: ACM TOIS · 2026 · 第一作者
+    description: 用时间自适应专家路由和层次小波融合，建模多模态序列推荐中的时间间隔和特征互补。
     url: https://doi.org/10.1145/3801160
     link: 阅读论文
+    image: images/athwe-architecture.webp
+    imageWidth: 3000
+    imageHeight: 1699
+    imageAlt: ATHWE 模型结构图，展示层次小波增强、时间自适应专家路由和 Transformer 编码器
+projects:
   - name: BaguRush
     area: 个人项目
-    description: 基于 LangGraph 的 AI 模拟面试系统，结合简历和检索结果出题，根据答题表现调整追问并生成反馈。
+    description: AI 模拟面试系统，结合简历和检索结果出题，根据答题表现调整追问并生成反馈。
     url: https://github.com/lulusiyuyu/BaguRush
     link: 查看 BaguRush
+    details: [LangGraph, FAISS, Human-in-the-Loop]
   - name: Deer Flow
     area: 开源贡献
     description: "修复用户取消后子 Agent 线程仍在运行的问题，为子 Agent 增加协作式取消。PR #1873 已合并。"
     url: https://github.com/bytedance/deer-flow/pull/1873
     link: 查看合并记录
+    details: [Python, asyncio, 线程协作]
