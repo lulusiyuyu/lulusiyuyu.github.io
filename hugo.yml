@@ -22,6 +22,9 @@ params:
   defaultTheme: light
   disableThemeToggle: true
   assets:
+    favicon: 'favicon.ico?v=blue-wave'
+    favicon16x16: 'favicon-16x16.png?v=blue-wave'
+    favicon32x32: 'favicon-32x32.png?v=blue-wave'
     theme_color: '#ffffff'
     msapplication_TileColor: '#ffffff'
   ShowShareButtons: true
