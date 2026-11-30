@@ -1,3 +1,47 @@
+const index = document.querySelector('.portfolio-index');
+
+if (index) {
+    const slider = index.querySelector('.portfolio-index-slider');
+    const toggle = index.querySelector('.portfolio-index-toggle');
+    const panel = index.querySelector('.portfolio-index-panel');
+    let open = false;
+
+    function setOpen(next) {
+        open = next;
+        index.toggleAttribute('data-open', open);
+        toggle.setAttribute('aria-expanded', String(open));
+        panel.inert = !open;
+    }
+
+    slider.addEventListener('pointerenter', event => {
+        if (event.pointerType === 'mouse') setOpen(true);
+    });
+    slider.addEventListener('pointerleave', event => {
+        if (event.pointerType === 'mouse' && !panel.querySelector(':focus-visible')) {
+            setOpen(false);
+        }
+    });
+    toggle.addEventListener('click', () => setOpen(!open));
+    panel.addEventListener('click', event => {
+        if (event.target.closest('a')) setOpen(false);
+    });
+    document.addEventListener('pointerdown', event => {
+        if (open && !slider.contains(event.target)) setOpen(false);
+    });
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && open) {
+            if (panel.contains(document.activeElement)) toggle.focus();
+            setOpen(false);
+        }
+    });
+
+    setOpen(false);
+    index.setAttribute('data-ready', '');
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => index.setAttribute('data-animated', ''));
+    });
+}
+
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 if (!reducedMotion.matches) {
@@ -13,21 +57,11 @@ if (!reducedMotion.matches) {
     document.querySelectorAll('[data-reveal]').forEach(element => revealObserver.observe(element));
 }
 
-const canvas = document.querySelector('.portfolio-network');
+const canvas = document.querySelector('.portfolio-wave');
 const context = canvas?.getContext('2d');
 
 if (context) {
-    const duration = 4600;
-    const anchors = [
-        [.08, .36], [.22, .19], [.29, .55], [.41, .33],
-        [.52, .12], [.56, .71], [.69, .44], [.78, .23],
-        [.85, .65], [.95, .38], [.74, .87], [.97, .84],
-    ];
-    const edges = [
-        [0, 1], [0, 2], [1, 3], [2, 3], [2, 5], [3, 4], [3, 6],
-        [4, 7], [5, 6], [5, 10], [6, 7], [6, 8], [7, 9], [8, 9],
-        [8, 10], [8, 11], [9, 11],
-    ];
+    const duration = 3000;
 
     let width = 0;
     let height = 0;
@@ -37,41 +71,26 @@ if (context) {
     let frame = 0;
 
     function draw(time) {
-        const progress = time / duration;
-        const movement = Math.sin(progress * Math.PI);
-        const sway = Math.min(width, height) * .025 * movement;
-        const positions = anchors.map(([x, y], index) => [
-            x * width + Math.sin(progress * 5 + index) * sway,
-            y * height + Math.cos(progress * 4 + index) * sway,
-        ]);
+        const movement = Math.sin(time / duration * Math.PI);
+        const sampleCount = 90;
+        const lineCount = 9;
 
         context.clearRect(0, 0, width, height);
-        context.strokeStyle = 'rgba(75, 133, 209, .24)';
         context.lineWidth = 1;
-        context.beginPath();
-        for (const [from, to] of edges) {
-            context.moveTo(...positions[from]);
-            context.lineTo(...positions[to]);
-        }
-        context.stroke();
-
-        const point = (x, y, radius, fill) => {
-            context.fillStyle = fill;
+        for (let line = 0; line < lineCount; line++) {
+            const offset = (line - (lineCount - 1) / 2) * height * .06;
+            context.strokeStyle = `rgba(45, 63, 161, ${.23 + line * .031})`;
             context.beginPath();
-            context.arc(x, y, radius, 0, Math.PI * 2);
-            context.fill();
-        };
-        positions.forEach(([x, y], index) => {
-            point(x, y, index % 3 === 0 ? 2.6 : 1.7, 'rgba(54, 112, 195, .53)');
-        });
-
-        for (const [from, to, offset] of [[1, 3, 0], [6, 7, .32], [8, 10, .64]]) {
-            const fraction = (progress + offset) % 1;
-            const [x1, y1] = positions[from];
-            const [x2, y2] = positions[to];
-            const opacity = Math.sin(fraction * Math.PI) * movement;
-            point(x1 + (x2 - x1) * fraction, y1 + (y2 - y1) * fraction, 2.4,
-                `rgba(33, 98, 182, ${opacity})`);
+            for (let step = 0; step <= sampleCount; step++) {
+                const position = step / sampleCount;
+                const x = 1 + position * (width - 2);
+                const envelope = Math.sin(position * Math.PI);
+                const phase = position * Math.PI * 3 + line * .18 + movement * .95;
+                const y = height * .5 + offset + Math.sin(phase) * envelope * height * .25;
+                if (step === 0) context.moveTo(x, y);
+                else context.lineTo(x, y);
+            }
+            context.stroke();
         }
     }
 
