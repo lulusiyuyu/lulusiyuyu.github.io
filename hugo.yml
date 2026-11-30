@@ -19,7 +19,10 @@ params:
   description: 'Liu Shiyu 的技术博客，记录推荐系统研究、AI Agent 项目和工程实践。'
   author: 'Liu Shiyu'
   mainSections: ['posts']
-  defaultTheme: auto
+  defaultTheme: dark
+  assets:
+    theme_color: '#0b0d12'
+    msapplication_TileColor: '#0b0d12'
   ShowShareButtons: true
   ShowReadingTime: true
   displayFullLangName: true
