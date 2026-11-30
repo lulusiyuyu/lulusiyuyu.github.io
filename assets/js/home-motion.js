@@ -1,8 +1,22 @@
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+if (!reducedMotion.matches) {
+    const revealObserver = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-entering');
+                revealObserver.unobserve(entry.target);
+            }
+        }
+    }, { threshold: .12 });
+
+    document.querySelectorAll('[data-reveal]').forEach(element => revealObserver.observe(element));
+}
+
 const canvas = document.querySelector('.portfolio-network');
 const context = canvas?.getContext('2d');
 
 if (context) {
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const duration = 4600;
     const anchors = [
         [.08, .36], [.22, .19], [.29, .55], [.41, .33],

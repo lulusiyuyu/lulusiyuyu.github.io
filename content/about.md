@@ -14,7 +14,7 @@ draft: false
 
 ## 研究与项目
 
-- **ATHWE**。以第一作者在 ACM Transactions on Information Systems（2026 年，第 44 卷第 4 期）发表多模态序列推荐论文，研究时间自适应专家路由和层次小波融合。[论文页面](https://doi.org/10.1145/3801160)
+- **ATHWE**。以第一作者在 ACM Transactions on Information Systems（CCF-A 期刊，2026 年，第 44 卷第 4 期）发表多模态序列推荐论文，研究时间自适应专家路由和层次小波融合。[论文页面](https://doi.org/10.1145/3801160)
 - **GRAFT**。研究如何用行为图和内容图辅助轻量序列推荐模型的训练，并保留单次前向打分的推理路径。[项目页面](https://github.com/lulusiyuyu/GRAFT)
 - **BaguRush**。基于 LangGraph 开发 AI 模拟面试系统，用简历解析、检索和多轮评估生成有针对性的追问与反馈。[GitHub 仓库](https://github.com/lulusiyuyu/BaguRush)
 - **Deer Flow**。为子 Agent 线程实现协作式取消，修复取消信号跨线程传递的问题。[已合并的 PR #1873](https://github.com/bytedance/deer-flow/pull/1873)

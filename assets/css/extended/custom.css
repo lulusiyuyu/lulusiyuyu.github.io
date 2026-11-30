@@ -212,6 +212,11 @@ button:focus-visible {
     line-height: 1.25;
 }
 
+.portfolio-writing h2,
+.portfolio-contact h2 {
+    font-size: 1.5rem;
+}
+
 .portfolio-featured,
 .portfolio-project {
     border: 1px solid var(--border);
@@ -226,6 +231,22 @@ button:focus-visible {
     align-items: center;
     padding: clamp(20px, 3vw, 34px);
     gap: clamp(20px, 4vw, 48px);
+}
+
+.portfolio-research-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px 10px;
+}
+
+.portfolio-ranking {
+    padding: 2px 8px;
+    border: 1px solid #c4dcf8;
+    border-radius: 6px;
+    background: #e4f1ff;
+    color: #174987;
+    white-space: nowrap;
 }
 
 .portfolio-featured h3 {
@@ -268,7 +289,8 @@ button:focus-visible {
     gap: 16px;
 }
 
-.portfolio-project-section {
+.portfolio-project-section,
+.portfolio-internship-section {
     padding-top: clamp(24px, 4vw, 38px);
     border-top: 1px solid var(--border);
 }
@@ -325,6 +347,71 @@ button:focus-visible {
 .portfolio-link:hover,
 .portfolio-contact a:hover {
     text-decoration-thickness: 2px;
+}
+
+.portfolio-timeline {
+    display: grid;
+    gap: 14px;
+    margin: 0 0 0 6px;
+    padding: 0 0 0 24px;
+    border-left: 1px solid #c4dcf8;
+    list-style: none;
+}
+
+.portfolio-timeline > li {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(9.5rem, .29fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 14px 24px;
+}
+
+.portfolio-timeline > li::before {
+    position: absolute;
+    inset-block-start: 26px;
+    inset-inline-start: -31px;
+    width: 13px;
+    height: 13px;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    background: #4d8bd7;
+    box-shadow: 0 0 0 1px #b7d5f7;
+    content: "";
+}
+
+.portfolio-internship-period {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 6px;
+    padding-top: 23px;
+    color: var(--site-accent);
+    font-size: .92rem;
+    font-variant-numeric: tabular-nums;
+    font-weight: 580;
+}
+
+.portfolio-internship {
+    padding: clamp(17px, 3vw, 26px);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: #f7fbff;
+}
+
+.portfolio-internship h3 {
+    font-size: 1.3rem;
+    letter-spacing: -.025em;
+}
+
+.portfolio-internship p {
+    color: var(--secondary);
+    font-size: 1rem;
+}
+
+.portfolio-internship .portfolio-internship-role {
+    margin: 5px 0 8px;
+    color: var(--site-accent);
+    font-size: .94rem;
+    font-weight: 650;
 }
 
 .portfolio-posts {
@@ -391,6 +478,22 @@ button:focus-visible {
     .portfolio-project:hover {
         transform: translateY(-2px);
     }
+
+    [data-reveal].is-entering {
+        animation: portfolio-enter 460ms cubic-bezier(.2, .65, .3, 1);
+    }
+
+    @keyframes portfolio-enter {
+        from {
+            opacity: .62;
+            translate: 0 10px;
+        }
+
+        to {
+            opacity: 1;
+            translate: 0 0;
+        }
+    }
 }
 
 @media (max-width: 760px) {
@@ -412,6 +515,19 @@ button:focus-visible {
 
     .portfolio-projects {
         gap: 12px;
+    }
+
+    .portfolio-timeline > li {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 7px;
+    }
+
+    .portfolio-timeline > li::before {
+        inset-block-start: 6px;
+    }
+
+    .portfolio-internship-period {
+        padding-top: 0;
     }
 }
 

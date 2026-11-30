@@ -10,6 +10,7 @@ research:
     imageAlt: GRAFT 架构图，展示内容图监督、双流 Transformer 主干和行为图监督
   - name: ATHWE
     area: ACM TOIS · 2026 · 第一作者
+    ranking: CCF-A 期刊
     description: 用时间自适应专家路由和层次小波融合，建模多模态序列推荐中的时间间隔和特征互补。
     url: https://doi.org/10.1145/3801160
     link: 阅读论文
@@ -30,3 +31,13 @@ projects:
     url: https://github.com/bytedance/deer-flow/pull/1873
     link: 查看合并记录
     details: [Python, asyncio, 线程协作]
+internships:
+  - organization: 小红书
+    role: 推荐策略算法实习生
+    start: "2026-07"
+    description: 参与海外新内容冷启动的生成式召回通道建设与上线，工作涵盖 Semantic ID 表示、多兴趣候选生成和推理解码优化。
+  - organization: 文德数慧
+    role: 大模型训练数据研发实习生
+    start: "2026-04"
+    end: "2026-07"
+    description: 搭建 Codex 驱动的法律场景训练与评测数据生产流程，将任务草拟、专家复核和质量检查串联起来。

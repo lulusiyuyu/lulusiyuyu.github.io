@@ -8,8 +8,9 @@
     <h1>{{ site.Title }}</h1>
     <p class="portfolio-lede">我是华南师范大学软件工程硕士生，做推荐算法研究，也开发 AI Agent 应用。</p>
     <div class="portfolio-actions">
-      <a class="portfolio-button" href="#research">查看科研</a>
-      <a class="portfolio-button portfolio-button-secondary" href="#projects">查看项目</a>
+      <a class="portfolio-button" href="#research" aria-label="查看科研">科研</a>
+      <a class="portfolio-button portfolio-button-secondary" href="#projects" aria-label="查看项目">项目</a>
+      <a class="portfolio-button portfolio-button-secondary" href="#internships" aria-label="查看实习经历">实习</a>
     </div>
   </div>
   <aside class="portfolio-now" aria-label="当前方向">
@@ -33,9 +34,12 @@
   </div>
   <div class="portfolio-research-list">
     {{ range $portfolio.research }}
-    <article class="portfolio-featured">
+    <article class="portfolio-featured" data-reveal>
       <div class="portfolio-featured-text">
-        <p class="portfolio-kicker">{{ .area }}</p>
+        <p class="portfolio-kicker portfolio-research-meta">
+          <span>{{ .area }}</span>
+          {{ with .ranking }}<span class="portfolio-ranking">{{ . }}</span>{{ end }}
+        </p>
         <h3>{{ .name }}</h3>
         <p>{{ .description }}</p>
         <a class="portfolio-link" href="{{ .url }}">{{ .link }}</a>
@@ -54,7 +58,7 @@
   </div>
   <div class="portfolio-projects">
     {{ range $portfolio.projects }}
-    <article class="portfolio-project">
+    <article class="portfolio-project" data-reveal>
       <p class="portfolio-kicker">{{ .area }}</p>
       <h3>{{ .name }}</h3>
       <p>{{ .description }}</p>
@@ -67,6 +71,32 @@
     </article>
     {{ end }}
   </div>
+</section>
+
+<section class="portfolio-section portfolio-internship-section" id="internships" aria-labelledby="internships-heading">
+  <div class="portfolio-section-header">
+    <h2 id="internships-heading">实习</h2>
+  </div>
+  <ol class="portfolio-timeline">
+    {{ range $portfolio.internships }}
+    <li>
+      <p class="portfolio-internship-period">
+        <time datetime="{{ .start }}">{{ replace .start "-" "." }}</time>
+        {{ with .end }}
+        <span>至</span>
+        <time datetime="{{ . }}">{{ replace . "-" "." }}</time>
+        {{ else }}
+        <span>至今</span>
+        {{ end }}
+      </p>
+      <article class="portfolio-internship" data-reveal>
+        <h3>{{ .organization }}</h3>
+        <p class="portfolio-internship-role">{{ .role }}</p>
+        <p>{{ .description }}</p>
+      </article>
+    </li>
+    {{ end }}
+  </ol>
 </section>
 
 {{ $posts := where site.RegularPages "Section" "posts" }}

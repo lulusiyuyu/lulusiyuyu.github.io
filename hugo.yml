@@ -43,6 +43,10 @@ menu:
       name: '项目'
       url: '/#projects'
       weight: 10
+    - identifier: 'internships'
+      name: '实习'
+      url: '/#internships'
+      weight: 15
     - identifier: 'posts'
       name: '文章'
       pageRef: '/posts'
